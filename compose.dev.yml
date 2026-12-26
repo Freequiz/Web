@@ -21,6 +21,10 @@ services:
     ports:
       - "8025:8025"
     restart: unless-stopped
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    restart: unless-stopped
 
 volumes:
   dev-db-data:
